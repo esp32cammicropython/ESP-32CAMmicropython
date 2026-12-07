@@ -1,16 +1,20 @@
 {
+  "_README": "ESP32-CAM Suite Configuration - Copy this file to 'config.json' and edit with your settings",
+  
   "app": {
     "mode": "streamer"
   },
+  
   "board": {
     "variant": "ai_thinker",
     "psram": true
   },
+  
   "wifi": {
     "mode": "sta",
     "sta": {
-      "ssid": "IZZI-A4EE-5G",
-      "password": "A0687EC1A4EE",
+      "ssid": "YOUR_WIFI_NETWORK_NAME",
+      "password": "YOUR_WIFI_PASSWORD",
       "hostname": "esp32cam",
       "reconnect": true,
       "reconnect_interval": 5
@@ -21,66 +25,125 @@
       "channel": 1
     }
   },
+  
   "camera": {
     "frame_size": "SVGA",
     "quality": 12
   },
+  
   "led": {
     "enabled": true,
     "gpio": 4,
     "flash_on_capture": false
   },
+  
   "httpd": {
     "enabled": true,
     "port": 80,
     "stream_enabled": true,
     "api_enabled": true
   },
+  
+  "_webhook_explanation": "Webhooks send HTTP POST notifications with image data to a URL. You need a webhook receiver - see docs/API.md for examples",
   "webhook": {
-    "enabled": true,
-    "url": "https://webhook.site/65ff6abb-312c-4f3b-b22f-af2237a9e3e5/",
+    "_enabled_comment": "Set to true to enable webhook notifications",
+    "enabled": false,
+    
+    "_url_comment": "URL where webhook data will be sent. Must be HTTP (not HTTPS). Examples: http://192.168.1.100:8000/ for local receiver, or https://your-server.com/webhook for cloud service",
+    "url": "http://YOUR_SERVER_IP:PORT/PATH",
+    
+    "_timeout_comment": "Seconds to wait for webhook response before giving up",
     "timeout": 10
   },
+  
   "sd": {
     "enabled": true,
     "mount_point": "/sd",
     "gallery_dir": "/sd/captures"
   },
+  
+  "_mqtt_explanation": "MQTT publishes messages to a broker. Images are sent as raw binary JPEGs. Use a local broker like Mosquitto or a cloud service like HiveMQ",
   "mqtt": {
-    "enabled": true,
-    "broker": "test.mosquitto.org",
+    "_enabled_comment": "Set to true to enable MQTT publishing",
+    "enabled": false,
+    
+    "_broker_comment": "IP address or hostname of your MQTT broker. Examples: 192.168.1.100 for local, broker.hivemq.com for public testing",
+    "broker": "YOUR_MQTT_BROKER_IP_OR_HOSTNAME",
+    
+    "_port_comment": "MQTT broker port. 1883 for unencrypted, 8883 for TLS/SSL",
     "port": 1883,
-    "client_id": "esp32cam_streamer",
+    
+    "_client_id_comment": "Unique identifier for this device. Must be unique if you have multiple ESP32-CAMs",
+    "client_id": "esp32cam_01",
+    
+    "_auth_comment": "Leave user and password empty if your broker doesn't require authentication",
     "user": "",
     "password": "",
-    "topic_prefix": "home/esp32cam"
+    
+    "_topic_comment": "Base topic prefix. Images go to <prefix>/image, events to <prefix>/event",
+    "topic_prefix": "home/esp32cam",
+    
+    "device_name": "ESP32-CAM"
   },
+  
+  "_ntp_explanation": "NTP syncs the device clock with internet time servers. This ensures filenames have correct timestamps",
   "ntp": {
     "enabled": true,
-    "timezone_offset": -6
+    
+    "_timezone_comment": "Hours offset from UTC. Examples: -5 for EST, -8 for PST, +1 for CET, +9 for JST. Note: Currently logged but not applied to filenames (known firmware limitation)",
+    "timezone_offset": 0
   },
+  
+  "_battery_explanation": "Battery monitoring requires a voltage divider circuit on an ADC pin. See docs/HARDWARE.md for wiring diagram",
   "battery": {
+    "_enabled_comment": "Set to true if you have a voltage divider circuit connected",
     "enabled": false,
+    
+    "_pin_comment": "GPIO pin connected to voltage divider. Use ADC1 pins only (32-39). GPIO 35 recommended",
     "adc_pin": 35,
+    
+    "_ratio_comment": "Voltage divider ratio. 2.0 for two equal resistors (e.g., 100k + 100k)",
     "divider_ratio": 2.0,
+    
+    "_voltage_comment": "Battery voltage range for percentage calculation. LiPo: 3.0-4.2V, Alkaline: 1.0-1.5V",
     "min_voltage": 3.0,
     "max_voltage": 4.2,
+    
+    "_threshold_comment": "Percentage below which battery is considered 'low'",
     "low_threshold": 20
   },
+  
+  "_motion_explanation": "Motion detection compares low-res frames. Adjust threshold based on your environment - lower = more sensitive",
   "motion": {
+    "_threshold_comment": "Motion detection sensitivity. 1500 for normal, 800-1200 for high sensitivity, 2500-3000 for low sensitivity",
     "threshold": 1500,
+    
+    "_cooldown_comment": "Minimum seconds between motion alerts. Use 60+ to avoid spamming webhooks/MQTT",
     "cooldown_seconds": 60,
+    
+    "_interval_comment": "How often to check for motion in milliseconds",
     "check_interval_ms": 500
   },
+  
+  "_timelapse_explanation": "Timelapse captures one frame at regular intervals",
   "timelapse": {
-    "interval_seconds": 60
+    "_interval_comment": "Seconds between captures. 60 = 1 per minute, 300 = 5 minutes, 3600 = 1 hour",
+    "interval_seconds": 300
   },
+  
   "doorbell": {
+    "_wake_gpio_comment": "GPIO pin for wake button. null = use RST button (recommended). Setting a pin enables deep-sleep wake which is unstable on this firmware",
     "wake_gpio": null
   },
+  
   "tank_monitor": {
+    "_ultrasonic_comment": "Set to true to use HC-SR04 ultrasonic sensor for distance measurement",
     "use_ultrasonic": false,
+    
+    "_sleep_comment": "Seconds between monitoring cycles",
     "sleep_seconds": 21600,
+    
+    "_mode_comment": "light = stays awake (stable), deep = deep sleep (firmware caveats apply)",
     "sleep_mode": "light"
   }
 }
