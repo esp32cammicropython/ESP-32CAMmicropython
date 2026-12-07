@@ -1,5 +1,5 @@
 # ESP-32CAMmicropython
-ESP-32 CAM Micropython project. Uses micropython to provid a ESP32-CAM suite with several app options allowing for code reusability and expadability.
+ESP-32 CAM Micropython project. Uses micropython to provide a ESP32-CAM suite with several app options allowing for code reusability and expadability.
 All necessary files to upload to the ESP32-CAM are in the folder ESP32-CAMmicropythonProjectV10Final. Upload these to the board and reboot. 
 
 # ESP32-CAM Suite
