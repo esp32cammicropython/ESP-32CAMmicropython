@@ -1,7 +1,12 @@
 # ESP-32CAMmicropython
 ESP-32 CAM Micropython project. Uses micropython to provide a ESP32-CAM suite with several app options allowing for code reusability and expadability.
-All necessary files to upload to the ESP32-CAM are in the folder ESP32-CAMmicropythonProjectV10Final. Upload these to the board, use setup in the config.json file or edit the config.json directly and reboot the board. 
 
+## First-Time Setup
+
+1. Upload all files from `ESP32-CAMmicropythonProjectV10Final/` to your ESP32-CAM
+2. Edit `/config.json` with your WiFi credentials (or delete it to use the Setup Wizard)
+3. Reboot the device
+   You can also edit the config.json directly to your preference.
 # ESP32-CAM Suite
 
 **A modular, resilient MicroPython framework for classic ESP32-CAM boards.**
